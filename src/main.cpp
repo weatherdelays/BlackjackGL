@@ -1,6 +1,7 @@
 #include <iostream>
 
-#include "window.hpp"
+#include "core/window.hpp"
+#include "core/shader.hpp"
 
 // screen size
 int x = 1080;
@@ -12,6 +13,9 @@ int main()
 
     window wndw;
     wndw.init(x, y, "blackjack");
+
+    shader defaultShader;
+    defaultShader.init("assets/shaders/default.vert", "assets/shaders/default.frag");
 
     while(!wndw.shouldClose())
     {

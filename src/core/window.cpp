@@ -1,4 +1,4 @@
-#include "window.hpp"
+#include "core/window.hpp"
 
 void window::init(int sizex, int sizey, const char* title)
 {
