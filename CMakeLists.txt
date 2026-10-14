@@ -15,7 +15,9 @@ FetchContent_Declare(
 )
 FetchContent_MakeAvailable(glfw)
 
-add_executable(blackjack src/main.cpp)
+file(GLOB SRC "src/*.cpp")
+
+add_executable(blackjack ${SRC} external/glad/src/glad.c)
 
 target_include_directories(blackjack PRIVATE
     include/
