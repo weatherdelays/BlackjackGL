@@ -1,7 +1,10 @@
+#define STB_IMAGE_IMPLEMENTATION
+
 #include <iostream>
 
 #include "core/window.hpp"
 #include "core/shader.hpp"
+#include "core/sprite.hpp"
 
 // screen size
 int x = 1080;
@@ -17,10 +20,14 @@ int main()
     shader defaultShader;
     defaultShader.init("assets/shaders/default.vert", "assets/shaders/default.frag");
 
+    sprite twoSpades("assets/textures/2-spades.png");
+
     while(!wndw.shouldClose())
     {
         glClearColor(0.0f, 0.0f, 0.0f, 1.0f);
         glClear(GL_COLOR_BUFFER_BIT);
+
+        twoSpades.draw(defaultShader);
 
         wndw.swapBuffers();
         glfwPollEvents();

@@ -1,8 +1,12 @@
 #version 460 core
 
+in vec2 vTexCoords;
+
 out vec4 color;
 
-int main()
+uniform sampler2D tex0;
+
+void main()
 {
-    color = vec4(1.0f);
+    color = texture(tex0, vTexCoords);
 }
