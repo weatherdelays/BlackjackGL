@@ -5,9 +5,11 @@ layout (location = 1) in vec2 texCoords;
 
 out vec2 vTexCoords;
 
+uniform mat4 model;
+
 void main()
 {
-    gl_Position = vec4(position, 1.0f);
+    gl_Position = model * vec4(position, 1.0f);
 
     vTexCoords = texCoords;
 }

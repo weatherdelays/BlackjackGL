@@ -28,7 +28,7 @@ public:
 
     sprite(std::string texturePath);
 
-    void draw(shader& s);
+    void draw(shader& s, glm::vec2 pos, float rot, glm::vec2 scale);
 
 private:
 
@@ -37,6 +37,7 @@ private:
     VBO vbo;
 
     unsigned int textureID;
+    int width, height, channelCount;
     void createTexture(std::string path);
-
+    void scaleByRatio(glm::mat4& model);
 };

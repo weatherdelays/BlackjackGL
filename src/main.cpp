@@ -27,7 +27,7 @@ int main()
         glClearColor(0.0f, 0.0f, 0.0f, 1.0f);
         glClear(GL_COLOR_BUFFER_BIT);
 
-        twoSpades.draw(defaultShader);
+        twoSpades.draw(defaultShader, glm::vec2(0.0f), 0.0f, glm::vec2(1.0f));
 
         wndw.swapBuffers();
         glfwPollEvents();

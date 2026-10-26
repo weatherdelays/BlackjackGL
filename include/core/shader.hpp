@@ -11,6 +11,9 @@ public:
     void link();
     void use();
 
+    // shader uniform functions
+    void setMat4(const char* uniform, glm::mat4 value);
+
 private:
 
     unsigned int program, vertShader, fragShader;
