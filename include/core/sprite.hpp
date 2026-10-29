@@ -10,13 +10,11 @@ public:
 
     sprite();
 
-    void draw(shader& s, texture& t, glm::vec2 pos, float rot, glm::vec2 scale);
+    void draw(shader& s, texture& t, glm::vec2 pos, float rot, glm::vec2 scale, bool retainAspect);
 
 private:
 
     EBO ebo;
     VAO vao;
     VBO vbo;
-
-    void scaleByRatio(glm::mat4& model, int width, int height);
 };

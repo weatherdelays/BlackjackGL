@@ -22,6 +22,9 @@ int main()
     shader defaultShader;
     defaultShader.init("assets/shaders/default.vert", "assets/shaders/default.frag");
 
+    shader GUIshader;
+    GUIshader.init("assets/shaders/interface.vert", "assets/shaders/interface.frag");
+
     sprite spriteRenderer;
 
     interface gui;
@@ -33,9 +36,9 @@ int main()
         glClearColor(0.0f, 0.0f, 0.0f, 1.0f);
         glClear(GL_COLOR_BUFFER_BIT);
 
-        spriteRenderer.draw(defaultShader, textures::dog, glm::vec2(0.0f), 0.0f, glm::vec2(0.5f));
+        spriteRenderer.draw(defaultShader, textures::two, glm::vec2(0.0f, 0.2f), 15.0f, glm::vec2(0.5f), true);
 
-        gui.draw(defaultShader);
+        gui.draw(wndw, GUIshader);
 
         wndw.swapBuffers();
         glfwPollEvents();

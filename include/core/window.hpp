@@ -6,12 +6,16 @@ class window
 {
 public:
 
-    void init(int sizex, int sizey, const char* title);
+    void init(int sizeX, int sizeY, const char* title);
+
+    GLFWwindow* getWindow();
 
     bool shouldClose();
 
     void swapBuffers();
     void destroy();
+
+    int sizeX, sizeY;
 
 private:
 

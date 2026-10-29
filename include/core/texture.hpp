@@ -27,10 +27,12 @@ namespace textures
 {
     inline texture two;
     inline texture dog;
+    inline texture play;
 
     inline void initialize()
     {
         two.init("assets/textures/2-spades.png");
         dog.init("assets/textures/dog.jpg");
+        play.init("assets/textures/playbutton.png");
     }
 }

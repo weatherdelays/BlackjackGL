@@ -12,6 +12,7 @@ public:
     void use();
 
     // shader uniform functions
+    void setBool(const char* uniform, bool value);
     void setMat4(const char* uniform, glm::mat4 value);
 
 private:

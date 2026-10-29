@@ -1,10 +1,10 @@
 #include "core/interface.hpp"
 
-void interface::draw(shader& s)
+void interface::draw(window& w, shader& s)
 {
-    for(int i = 0; i < 10; i++)
+    // GUI elements are normalized 0-1, with (0,0) being the top left corner
+    if(GUI::button(w, s, textures::play, glm::vec2(0.375f, 0.70f), glm::vec2(0.25f), true))
     {
-        GUI::button(s, textures::dog, glm::vec2(i * 0.1f, 0.0f), glm::vec2(0.1f), true);
-        GUI::button(s, textures::dog, glm::vec2(i * 0.1f, 0.9f), glm::vec2(0.1f), true);
+        std::cout << "button pressed!" << std::endl;
     }
 }
