@@ -30,3 +30,21 @@ static std::string readFile(std::string &path)
     s << file.rdbuf();
     return s.str();
 }
+
+// rectangle vertices and indices
+// used for sprites and GUI
+
+static std::vector<float> rectVertices
+{
+    // position                 // tex coords
+    -1.0f, -1.0f, 0.0f,         0.0f, 0.0f,         // bottom left
+    -1.0f,  1.0f, 0.0f,         0.0f, 1.0f,         // top left
+     1.0f,  1.0f, 0.0f,         1.0f, 1.0f,         // top right
+     1.0f, -1.0f, 0.0f,         1.0f, 0.0f,         // bottom right
+};
+
+static std::vector<unsigned int> rectIndices
+{
+    0, 1, 2,
+    0, 2, 3,
+};
