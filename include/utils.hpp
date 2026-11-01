@@ -17,7 +17,7 @@
 
 #include "stb_image.h"
 
-static std::string readFile(std::string &path)
+inline std::string readFile(std::string &path)
 {
     std::ifstream file(path);
 
@@ -34,7 +34,7 @@ static std::string readFile(std::string &path)
 // rectangle vertices and indices
 // used for sprites and GUI
 
-static std::vector<float> rectVertices
+inline std::vector<float> rectVertices
 {
     // position                 // tex coords
     -1.0f, -1.0f, 0.0f,         0.0f, 0.0f,         // bottom left
@@ -43,7 +43,7 @@ static std::vector<float> rectVertices
      1.0f, -1.0f, 0.0f,         1.0f, 0.0f,         // bottom right
 };
 
-static std::vector<unsigned int> rectIndices
+inline std::vector<unsigned int> rectIndices
 {
     0, 1, 2,
     0, 2, 3,

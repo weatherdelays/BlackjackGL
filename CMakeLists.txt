@@ -7,7 +7,7 @@ set(CMAKE_CXX_STANDARD 17)
 
 include(cmake/deps.cmake)
 
-file(GLOB SRC "src/*.cpp" "src/core/*.cpp" "src/game/*.cpp")
+file(GLOB SRC "src/*.cpp" "src/core/*.cpp")
 
 add_executable(blackjack ${SRC} external/glad/src/glad.c)
 
