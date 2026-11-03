@@ -11,7 +11,20 @@ void game::update()
 
     // game logic here //
 
-    draw::object(blackjackEngine, textures::two, glm::vec2(0.0f), 0.0f, glm::vec2(0.5f), true);
+
+
+    // line up all the cards for display!
+    int currentCard = 0;
+    for(int i = 0; i < 4; i++)
+    {
+        for(int j = 0; j < 13; j++)
+        {
+            draw::object(blackjackEngine, textures::cards[currentCard], glm::vec2(-0.925f + (j * 0.15425f), 0.895f - (i * 0.215f)), 0.0f, glm::vec2(0.075f), true);
+            currentCard++;
+        }
+    }
+
+
 
     /////////////////////
 

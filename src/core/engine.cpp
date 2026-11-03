@@ -17,7 +17,7 @@ void engine::init(int windowSizeX, int windowSizeY, const char *windowTitle)
 
 void engine::clear()
 {
-    glClearColor(0.0f, 0.0f, 0.0f, 1.0f);
+    glClearColor(1.0f, 1.0f, 1.0f, 1.0f);
     glClear(GL_COLOR_BUFFER_BIT);
 }
 
@@ -43,7 +43,7 @@ void draw::object(engine& e, texture& t, glm::vec2 pos, float rot, glm::vec2 sca
     renderer.draw(e.getDefaultShader(), t, pos, rot, scale, retainAspect);
 }
 
-bool draw::button(engine& e, texture& t, glm::vec2 pos, glm::vec2 scale, bool retainAspect)
+bool draw::GUI::button(engine& e, texture& t, glm::vec2 pos, glm::vec2 scale, bool retainAspect)
 {
     return backend::interface::button(e.getWindow(), e.getGUIShader(), t, pos, scale, retainAspect);
 }

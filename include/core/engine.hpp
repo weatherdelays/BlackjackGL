@@ -32,6 +32,9 @@ namespace draw
 {
     extern void object(engine& e, texture& t, glm::vec2 pos, float rot, glm::vec2 scale, bool retainAspect);
 
-    // GUI elements
-    extern bool button(engine& e, texture& t, glm::vec2 pos, glm::vec2 scale, bool retainAspect);
+    namespace GUI
+    {
+        // GUI elements
+        extern bool button(engine& e, texture& t, glm::vec2 pos, glm::vec2 scale, bool retainAspect);
+    }
 }
