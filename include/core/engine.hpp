@@ -36,5 +36,6 @@ namespace draw
     {
         // GUI elements
         extern bool button(engine& e, texture& t, glm::vec2 pos, glm::vec2 scale, bool retainAspect);
+        extern void text(engine& e, texture& font, glm::vec2 pos, float scale, std::string text);
     }
 }

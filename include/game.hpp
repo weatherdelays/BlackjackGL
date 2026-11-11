@@ -16,6 +16,9 @@ public:
 
 private:
 
+    bool openMainMenu = true;
+    void drawMainMenu();
+
     engine blackjackEngine;
 
 };

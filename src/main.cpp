@@ -3,7 +3,7 @@
 int main()
 {
     game blackjack;
-    blackjack.init(1080, 1080, "blackjack");
+    blackjack.init(1440, 1440, "blackjack");
 
     while(blackjack.isRunning())
     {

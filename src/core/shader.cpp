@@ -41,6 +41,12 @@ void shader::setBool(const char* uniform, bool value)
     glUniform1i(uniformLocation, value);
 }
 
+void shader::setVec4(const char* uniform, glm::vec4 value)
+{
+    GLuint uniformLocation = glGetUniformLocation(program, uniform);
+    glUniform4f(uniformLocation, value.x, value.y, value.z, value.w);
+}
+
 // shader uniform functions
 void shader::setMat4(const char* uniform, glm::mat4 value)
 {

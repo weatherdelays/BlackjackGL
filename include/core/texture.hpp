@@ -28,9 +28,26 @@ namespace textures
     inline texture cardback;
     inline std::vector<texture> cards(52);
 
+    inline texture play;
+
+    inline texture table;
+    inline texture woodTable;
+
+    namespace fonts
+    {
+        inline texture defaultFont;
+    }
+
     inline void initialize()
     {
         cardback.init("assets/textures/cards/card_back.png");
+
+        play.init("assets/textures/play_button.png");
+
+        table.init("assets/textures/table.png");
+        woodTable.init("assets/textures/woodTable.png");
+
+        fonts::defaultFont.init("assets/textures/fonts/defaultFont.png");
         
         for(int i = 0; i < 13; i++)
         {

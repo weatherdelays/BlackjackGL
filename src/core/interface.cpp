@@ -89,14 +89,79 @@ bool backend::interface::button(window& w, shader& s, texture& t, glm::vec2 posi
 
     s.setMat4("model", GUImatrix);
 
+    bool isHovering = isHoveringElement(w, position, scale);
+    s.setBool("isHovering", isHovering);
+    s.setBool("isText", false);
+
+    s.setVec4("charCoords", glm::vec4(1.0f, 1.0f, 0.0f, 0.0f)); // default coords
+
     t.bind();
 
     glDrawElements(GL_TRIANGLES, (GLsizei)rectIndices.size(), GL_UNSIGNED_INT, 0);
 
     t.unbind();
 
-    bool isHovering = isHoveringElement(w, position, scale);
-    s.setBool("isHovering", isHovering);
-
     return isHovering && getMousePress(w);
+}
+
+void backend::interface::text(window& w, shader& s, texture& font, glm::vec2 position, float scale, std::string text)
+{
+    static bool init = true;
+
+    static EBO ebo;
+    static VAO vao;
+    static VBO vbo;
+
+    if(init)
+    {
+        vao.init();
+        vbo.init(rectVertices, rectVertices.size() * sizeof(float));
+        ebo.init(rectIndices, rectIndices.size() * sizeof(unsigned int));
+
+        vao.setAttrib(0, 3, 5 * sizeof(float), (void*)0);
+        vao.setAttrib(1, 2, 5 * sizeof(float), (void*)(3 * sizeof(float)));
+
+        init = false;
+    }
+
+    s.use();
+    vao.bind();
+
+    font.bind();
+
+    float charSpacing = 0.0f;
+    const float spacingScale = 2.0f;
+
+    for(unsigned int i = 0; i < text.length(); i++)
+    {
+        glm::vec4 charPixelCoords = charMap[std::string(1, text[i])];
+
+        const float xScale = ((charPixelCoords.z - charPixelCoords.x) / 10.0f) * scale;
+
+        glm::vec2 adjustedPos = adjustPosition(position, glm::vec2(xScale, scale));
+        
+        glm::mat4 GUImatrix(1.0f);
+        GUImatrix = glm::translate(GUImatrix, glm::vec3(adjustedPos.x + charSpacing, adjustedPos.y, 0.0f));
+        GUImatrix = glm::scale(GUImatrix, glm::vec3(xScale, scale, 1.0f));
+
+        charSpacing += xScale * spacingScale;
+
+        s.setMat4("model", GUImatrix);
+        s.setBool("isHovering", false);
+        s.setBool("isText", true);
+
+        glm::vec4 charUVCoords
+        (
+            charPixelCoords.x / font.width,
+            1.0f - (charPixelCoords.y / font.height),
+            charPixelCoords.z / font.width,
+            1.0f - (charPixelCoords.w / font.height)
+        );
+        
+        s.setVec4("charCoords", charUVCoords);
+
+        glDrawElements(GL_TRIANGLES, (GLsizei)rectIndices.size(), GL_UNSIGNED_INT, 0);
+    }
+
+    font.unbind();
 }
